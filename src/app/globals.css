@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+/*
+ * ==============================================
+ * Tailwind CSS v4 Theme Config
+ * ==============================================
+ */
+@theme {
+  /* Brand */
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-pressed: var(--color-brand-pressed);
+
+  /* Text */
+  --color-text-title: var(--color-text-title);
+  --color-text-regular: var(--color-text-regular);
+  --color-text-light: var(--color-text-light);
+
+  /* Background */
+  --color-bg-light: var(--color-bg-light);
+  --color-bg-white: var(--color-bg-white);
+
+  /* Gray Scale */
+  --color-gray-100: var(--color-gray-100);
+  --color-gray-200: var(--color-gray-200);
+  --color-gray-300: var(--color-gray-300);
+  --color-gray-400: var(--color-gray-400);
+  --color-gray-500: var(--color-gray-500);
+  --color-gray-600: var(--color-gray-600);
+  --color-gray-700: var(--color-gray-700);
+  --color-gray-800: var(--color-gray-800);
+
+  /* Sidebar Specific */
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-sidebar-footer: var(--color-sidebar-footer);
+  --color-sidebar-item-active-text: var(--color-sidebar-item-active-text);
+
+  /* Layout / Dimensions - Responsive */
+  --width-sidebar: 280px;
+  --width-sidebar-tablet: 240px;
+  --height-sidebar-header: 60px;
+
+  /* Font Sizes */
+  --text-title: var(--font-size-title);
+  --text-body: var(--font-size-body);
+  --text-caption: var(--font-size-caption);
+  --text-minimum: var(--font-size-minimum);
+
+  /* Font Weights */
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-bold: var(--font-weight-bold);
+
+  /* Spacing */
+  --spacing-xs: var(--spacing-xs);
+  --spacing-sm: var(--spacing-sm);
+  --spacing-md: var(--spacing-md);
+  --spacing-lg: var(--spacing-lg);
+  --spacing-xl: var(--spacing-xl);
+
+  /* Border Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/*
+ * ==============================================
+ * CSS Variables Definition
+ * ==============================================
+ */
+:root {
+  /* Brand Colors */
+  --color-brand: #4cb3f8;
+  --color-brand-hover: #3c8ec4;
+  --color-brand-pressed: #347cab;
+
+  /* Text Colors */
+  --color-text-title: #1a1a1a;
+  --color-text-regular: #333333;
+  --color-text-light: #4d4d4d;
+
+  /* Background Colors */
+  --color-bg-light: #f5f8fa;
+  --color-bg-white: #ffffff;
+
+  /* Gray Scale */
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e6e6e6;
+  --color-gray-300: #cccccc;
+  --color-gray-400: #b3b3b3;
+  --color-gray-500: #999999;
+  --color-gray-600: #808080;
+  --color-gray-700: #4d4d4d;
+  --color-gray-800: #333333;
+
+  /* Sidebar Specific Colors */
+  --color-sidebar-border: #f6f8fa;
+  --color-sidebar-footer: #f6f8fa;
+  --color-sidebar-item-active-text: #32a8f8;
+
+  /* Font Sizes */
+  --font-size-title: 24px;
+  --font-size-body: 16px;
+  --font-size-caption: 12px;
+  --font-size-minimum: 10px;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 10px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+/*
+ * ==============================================
+ * Base Styles
+ * ==============================================
+ */
+body {
+  background-color: var(--color-bg-white);
+  color: var(--color-text-regular);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  /* アプリ全体のスクロールを防ぎ、各領域でスクロールさせる */
+  overflow: hidden;
+}
+
+/*
+ * ==============================================
+ * Mobile Overlay
+ * ==============================================
+ */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/*
+ * ==============================================
+ * Sidebar Responsive Styles
+ * ==============================================
+ */
+.sidebar {
+  width: var(--width-sidebar);
+  transition: transform 0.3s ease;
+}
+
+/* Mobile: off-canvas drawer */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 50;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sidebar {
+    width: var(--width-sidebar-tablet);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .sidebar {
+    width: var(--width-sidebar);
+  }
+}
